@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+pgvector
+pydantic-settings
+redis
+arq
+httpx
+networkx
+sentence-transformers
+pytest
+pytest-asyncio
