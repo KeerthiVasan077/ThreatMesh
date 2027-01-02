@@ -6,6 +6,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
+from app.api.assets import router as assets_router
+from app.api.graph import router as graph_router
 from app.api.sync import router as sync_router
 from app.core.config import settings
 from app.core.database import engine, init_db
@@ -28,6 +30,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(assets_router)
+app.include_router(graph_router)
 app.include_router(sync_router)
 
 
